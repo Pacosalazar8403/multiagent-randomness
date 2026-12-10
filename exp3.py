@@ -1,29 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-exp3.py  -  Experiment 3: does the star rule hold for different team sizes?
-
-Questions (from Dr. Brown):
-  1. With n = 3 to 10 agents, does the rule still hold?
-       out-star wins when gamma <= v2/v1, in-star wins otherwise
-  2. What is the worst equilibrium of each star, and does it change with n?
-
-Setup: n agents (agent 0 = center, the other n-1 are leaves), 10 targets.
-  out-star: the center sees every leaf, the leaves are blind
-  in-star:  every leaf sees the center, the center is blind
-OPT = sum of the min(n, 10) most valuable targets.
-
-Outputs (in the folder you run it from):
-  exp3_results.csv   one row per (dist, n, seed, star, gamma)
-  exp3_rule.png      how often the rule picks the right winner, for each n
-  exp3_worst.png     worst equilibrium and best ABRA score vs n
-  exp3_curves.png    out-star vs in-star curves for a few team sizes
-  printed summary, including an exact check of the worst equilibrium for small n
-
-Usage:
-  python exp3.py --quick      # small test run
-  python exp3.py              # full run
-"""
-
 import argparse
 import csv
 import itertools
@@ -65,9 +39,9 @@ def opt_value(values, n):
     return values[:min(n, M)].sum()
 
 
-# ---------------------------------------------------------------------------
-# ABRA with n agents (many independent runs at once)
-# ---------------------------------------------------------------------------
+
+# abra with n agents (many independent runs at once)
+
 
 def abra_score(values, n, links, gamma, rng, chains, steps, burn):
     """Long-run average team score / OPT under ABRA(gamma)."""
@@ -101,9 +75,9 @@ def abra_score(values, n, links, gamma, rng, chains, steps, burn):
     return total / count / opt_value(values, n)
 
 
-# ---------------------------------------------------------------------------
-# Exact worst equilibrium for small n (checks every joint action)
-# ---------------------------------------------------------------------------
+
+# exact worst equilibrium for small n (checks every joint action)
+
 
 def exact_worst(values, n, links):
     """Returns (number of pure NE, worst pure NE / OPT). Only for small n (10^n joint actions)."""
@@ -126,9 +100,9 @@ def exact_worst(values, n, links):
     return int(is_ne.sum()), W[is_ne].min() / opt_value(values, n)
 
 
-# ---------------------------------------------------------------------------
-# One instance: both stars, every gamma
-# ---------------------------------------------------------------------------
+
+# one instance: both stars, every gamma
+
 
 def run_task(task):
     dist, n, seed, cfg = task
@@ -145,9 +119,9 @@ def run_task(task):
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Outputs
-# ---------------------------------------------------------------------------
+
+# outputs
+
 
 def make_outputs(rows, args):
     gam = sorted(args.gammas, reverse=True)
@@ -197,7 +171,7 @@ def make_outputs(rows, args):
     fig.tight_layout()
     fig.savefig("exp3_rule.png", dpi=150)
 
-    # ---- worst equilibrium and best ABRA score vs n --------------------------
+    # ---- worst equilibrium and best abra score vs n --------------------------
     print("\nMedian score / OPT (worst equilibrium is the same for both stars: v1 + v2)")
     print("  dist        n   worst eq   out-star best   in-star best")
     fig2, axes = plt.subplots(1, len(args.dists), figsize=(4.6 * len(args.dists), 4), sharey=True)
@@ -258,9 +232,9 @@ def make_outputs(rows, args):
     print("\nsaved exp3_results.csv, exp3_rule.png, exp3_worst.png, exp3_curves.png")
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
+
+# main
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -312,5 +286,5 @@ def main():
 
 
 if __name__ == "__main__":
-    mp.freeze_support()   # needed on Windows
+    mp.freeze_support()   # needed on windows
     main()
