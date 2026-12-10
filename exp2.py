@@ -1,29 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-exp2.py  -  Experiment 2: when should the adversary change gamma?
-
-Two questions, answered from the same runs:
-  Step 1: if every agent uses the SAME gamma, which gamma is best for each star,
-          and does the best gamma depend on v2/v1 (second-best / best target value)?
-  Step 2: what if the CENTER and the LEAVES use DIFFERENT gammas?
-          Does some split beat every shared gamma?
-
-Networks (agent 0 is the center):
-  out-star: the center sees all 4 leaves, the leaves are blind
-  in-star:  all 4 leaves see the center, the center is blind
-
-Uses the same target values as exp1.py (same seeds), so results line up.
-
-Outputs (in the folder you run it from):
-  exp2_results.csv        one row per (distribution, seed, star, gamma_center, gamma_leaves)
-  exp2_heatmaps.png       median score for every (center gamma, leaves gamma) pair
-  exp2_best_gamma.png     best shared gamma vs v2/v1, one dot per instance
-
-Usage:
-  python exp2.py --quick      # small test run
-  python exp2.py              # full run, all three value distributions
-"""
-
 import argparse
 import csv
 import multiprocessing as mp
@@ -47,9 +21,9 @@ GAMMAS = [1.0, 0.99, 0.97, 0.95, 0.93, 0.90, 0.85, 0.80, 0.70, 0.60, 0.50, 0.40]
 DISTS = ["uniform", "bigtarget", "exp"]
 
 
-# ---------------------------------------------------------------------------
-# Target values (same as exp1.py, so the same seeds give the same values)
-# ---------------------------------------------------------------------------
+
+# target values (same as exp1.py, so the same seeds give the same values)
+
 
 def make_values(dist, rng):
     if dist == "uniform":
@@ -63,9 +37,9 @@ def make_values(dist, rng):
     return np.sort(v)[::-1]          # biggest first
 
 
-# ---------------------------------------------------------------------------
-# ABRA where every agent can have its own gamma
-# ---------------------------------------------------------------------------
+
+# abra where every agent can have its own gamma
+
 
 def abra_score(values, links, gammas, rng, chains, steps, burn):
     """Long-run average team score / OPT.
@@ -103,9 +77,9 @@ def abra_score(values, links, gammas, rng, chains, steps, burn):
     return total / count / opt
 
 
-# ---------------------------------------------------------------------------
-# One instance: every (center gamma, leaves gamma) pair, for both stars
-# ---------------------------------------------------------------------------
+
+# one instance: every (center gamma, leaves gamma) pair, for both stars
+
 
 def run_seed(task):
     dist, seed, cfg = task
@@ -125,9 +99,9 @@ def run_seed(task):
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Plots and summary
-# ---------------------------------------------------------------------------
+
+# plots and summary
+
 
 def make_outputs(rows, args):
     gam = sorted(args.gammas, reverse=True)
@@ -214,9 +188,9 @@ def make_outputs(rows, args):
     print("\nsaved exp2_results.csv, exp2_heatmaps.png, exp2_best_gamma.png")
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
+
+# main
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -258,5 +232,5 @@ def main():
 
 
 if __name__ == "__main__":
-    mp.freeze_support()   # needed on Windows
+    mp.freeze_support()   # needed on windows
     main()
