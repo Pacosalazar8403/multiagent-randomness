@@ -1,34 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-exp1.py  -  Experiment 1: structured networks vs. random networks
-
-Setup (same as simple_sim.py):
-  5 agents, 10 targets, link i->j means agent i can SEE agent j.
-  Agent utility = value of its target if no agent it sees is on it, else 0.
-
-For every random instance (seed) and every network it measures:
-  has_NE   does a pure Nash equilibrium exist?
-  WNE      worst pure NE / OPT              (blank if no pure NE)
-  WRO      worst sink-equilibrium state / OPT  (always defined)
-  A(gamma) long-run average team score / OPT under ABRA(gamma)
-
-Networks tested:
-  the structured families from the proposal, plus random networks
-  with the same number of links (the baseline).
-
-Outputs (in the folder you run it from):
-  exp1_<dist>.csv            one row per (seed, network, gamma)
-  exp1_<dist>_figA.png       each family vs. random networks with the same k
-  exp1_<dist>_stars.png      ABRA score vs gamma for the k=4 families (Conjecture 2)
-  exp1_<dist>_winrates.csv   Table R1: how often each k=4 family beats another
-
-Usage:
-  python exp1.py --quick                 # small test run, about a minute
-  python exp1.py                         # full run, uniform values
-  python exp1.py --dist bigtarget        # v1 = 2, rest Uniform(0,1)
-  python exp1.py --dist exp              # Exponential(1) values
-"""
-
 import argparse
 import csv
 import itertools
