@@ -50,9 +50,9 @@ ALL_LINKS = [(i, j) for i in range(N) for j in range(N) if i != j]   # 20 links
 GAMMAS = [1.0, 0.99, 0.98, 0.97, 0.95, 0.93, 0.90, 0.85, 0.80, 0.70, 0.50]
 
 
-# ---------------------------------------------------------------------------
-# Network families (agent numbers don't matter, all agents are the same)
-# ---------------------------------------------------------------------------
+
+# network families (agent numbers don't matter, all agents are the same)
+
 
 FAMILIES = {
     "blind":        [],
@@ -69,13 +69,13 @@ FAMILIES = {
     "complete":     list(ALL_LINKS),
 }
 
-# the four families with exactly 4 links, compared head to head (Table R1)
+# the four families with exactly 4 links, compared head to head (table r1)
 K4 = ["out-star", "in-star", "chain", "mutual pairs"]
 
 
-# ---------------------------------------------------------------------------
-# Target values
-# ---------------------------------------------------------------------------
+
+# target values
+
 
 def make_values(dist, rng):
     if dist == "uniform":
@@ -89,9 +89,9 @@ def make_values(dist, rng):
     return np.sort(v)[::-1]          # sorted, biggest first
 
 
-# ---------------------------------------------------------------------------
-# Every joint action, built once (10^5 rows)
-# ---------------------------------------------------------------------------
+
+# every joint action, built once (10^5 rows)
+
 
 PROFILES = np.array(list(itertools.product(range(M), repeat=N)))
 ROWS = np.arange(len(PROFILES))
@@ -107,9 +107,9 @@ def sees_lists(links):
     return sees
 
 
-# ---------------------------------------------------------------------------
-# Worst pure NE and worst sink-equilibrium state (WRO)
-# ---------------------------------------------------------------------------
+
+# worst pure ne and worst sink-equilibrium state (wro)
+
 
 def worst_case(values, links):
     """Returns (has_NE, WNE, WRO), all divided by OPT."""
@@ -154,9 +154,9 @@ def worst_case(values, links):
     return False, float("nan"), wro
 
 
-# ---------------------------------------------------------------------------
-# ABRA, many independent chains at once (vectorized)
-# ---------------------------------------------------------------------------
+
+# abra, many independent chains at once (vectorized)
+
 
 def abra_score(values, links, gamma, rng, chains, steps, burn):
     """Long-run average team score / OPT, averaged over `chains` independent runs."""
@@ -171,7 +171,7 @@ def abra_score(values, links, gamma, rng, chains, steps, burn):
 
     for step in range(steps):
         agent = rng.integers(N, size=chains)       # one random agent per chain
-        seen = obs[agent]                          # (chains, N) who that agent sees
+        seen = obs[agent]                          # (chains, n) who that agent sees
         onehot = np.zeros((chains, N, M), dtype=bool)
         onehot[c_idx[:, None], np.arange(N)[None, :], choice] = True
         taken = (onehot & seen[:, :, None]).any(axis=1)   # targets it sees as taken
@@ -192,9 +192,9 @@ def abra_score(values, links, gamma, rng, chains, steps, burn):
     return total / count / opt
 
 
-# ---------------------------------------------------------------------------
-# One seed: every family + random baseline networks
-# ---------------------------------------------------------------------------
+
+# one seed: every family + random baseline networks
+
 
 def run_seed(task):
     seed, cfg = task
@@ -218,9 +218,9 @@ def run_seed(task):
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Plots and tables
-# ---------------------------------------------------------------------------
+
+# plots and tables
+
 
 def median_band(x):
     x = np.asarray(x, dtype=float)
@@ -239,7 +239,7 @@ def make_outputs(rows, args):
         return np.array([r[metric] for r in rows
                          if r["kind"] == "random" and r["k"] == k and r["gamma"] == gamma], dtype=float)
 
-    # ---- Figure A: families vs random baseline -----------------------------
+    # ---- figure a: families vs random baseline -----------------------------
     names = list(FAMILIES)
     panels = [("WRO", 1.0, "worst sink-equilibrium state")] + \
              [("A", g, f"ABRA average, gamma = {g}") for g in (1.0, 0.95, 0.90)]
@@ -266,7 +266,7 @@ def make_outputs(rows, args):
     fig.tight_layout()
     fig.savefig(f"{tag}_figA.png", dpi=150)
 
-    # ---- Stars figure: ABRA score vs gamma for the k = 4 families ----------
+    # ---- stars figure: abra score vs gamma for the k = 4 families ----------
     fig2, ax2 = plt.subplots(figsize=(6.5, 4.2))
     gam = sorted(args.gammas, reverse=True)
     for c, name in enumerate(K4):
@@ -282,7 +282,7 @@ def make_outputs(rows, args):
     fig2.tight_layout()
     fig2.savefig(f"{tag}_stars.png", dpi=150)
 
-    # ---- Table R1: win rates between the k = 4 families --------------------
+    # ---- table r1: win rates between the k = 4 families --------------------
     with open(f"{tag}_winrates.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["gamma", "row family", "column family", "row beats column (fraction of instances)"])
@@ -309,9 +309,9 @@ def make_outputs(rows, args):
     print(f"\nsaved {tag}.csv, {tag}_figA.png, {tag}_stars.png, {tag}_winrates.csv")
 
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
+
+# main
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -353,5 +353,5 @@ def main():
 
 
 if __name__ == "__main__":
-    mp.freeze_support()   # needed on Windows
+    mp.freeze_support()   # needed on windows
     main()
